@@ -1,0 +1,289 @@
+\documentclass{replab}
+\usepackage[utf8]{inputenc}
+\usepackage{palatino}
+\usepackage{lastpage}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{tcolorbox}
+\usepackage{ragged2e}
+\definecolor{utp}{HTML}{003D64}
+\definecolor{utpclaro}{HTML}{EAEDEF}
+\definecolor{utpazul}{HTML}{0897D5}
+\title{Informe técnico final}
+\subtitle={Diseño y simulación de un procesador monociclo RISC-V RV32I}
+\author{Juan Sebastián Amador Martínez \quad y \quad Camilo Giraldo Montoya}
+\date{\today}
+\subject={Arquitectura de Computadores — Martha Ascencio Mendoza}
+\email={\href{mailto:sebastian.amador@utp.edu.co}{sebastian.amador@utp.edu.co} \quad | \quad \href{mailto:camilo.giraldo1@utp.edu.co}{camilo.giraldo1@utp.edu.co}}
+\setlength{\columnsep}{14pt}
+\begin{document}
+\pagestyle{fancy}
+\unspacedoperators
+\twocolumn[{
+\begin{center}
+\maketitle
+\end{center}
+\begin{tcolorbox}[colframe=white,colback=principaldos,arc=8pt,boxrule=0pt,left=13pt,right=13pt,top=10pt,bottom=10pt]
+{\selectlanguage{spanish}\begin{center}\bfseries Resumen\end{center}\vspace{-0.6em}
+\noindent\justifying\ignorespaces
+Se presenta el diseño, integración y verificación de un procesador monociclo RISC-V RV32I en VHDL. Los nueve componentes superaron sus pruebas individuales, incluidas 36 pruebas de la unidad de control. Tres programas independientes (propio, docente adaptado y validación completa) acumularon 83 ciclos con un periodo de 50 ns. Las 166 comprobaciones de PC e instrucción y los verificadores de trazas resultaron satisfactorios, con cobertura de las 35 instrucciones exigidas. Se desarrolló además un laboratorio web que vincula arquitectura, trazas y código VHDL. Los resultados se limitan a los casos ensayados.\par\smallskip
+\noindent\textit{\textbf{Palabras clave:}} RISC-V, RV32I, VHDL, procesador monociclo, GHDL, GTKWave.\par}
+\tcblower
+{\selectlanguage{english}\begin{center}\bfseries Abstract\end{center}\vspace{-0.6em}
+\noindent\justifying\ignorespaces
+This report presents the design, integration and verification of a VHDL single-cycle RISC-V RV32I processor. All nine components passed individual simulations, including 36 control-unit cases. Three independent test programs accumulated 83 cycles with a 50 ns clock period. All 166 PC and instruction checks and complementary trace checks passed, covering the 35 required instructions. A web laboratory links the architecture, traces and VHDL source code. Results establish functionality for the tested cases rather than exhaustive ISA compliance.\par\smallskip
+\noindent\textit{\textbf{Keywords:}} RISC-V, RV32I, VHDL, single-cycle processor, simulation.\par}
+\end{tcolorbox}
+\vspace{0.7em}
+}]
+\selectlanguage{spanish}
+\section{Introducción}
+Un procesador monociclo ejecuta las operaciones correspondientes a una instrucción dentro de un ciclo de reloj. Su ruta de datos combina almacenamiento de estado, lectura de instrucciones, decodificación, selección de operandos, operación aritmética y actualización del contador de programa. La especificación RV32I define una arquitectura de 32 bits con instrucciones de formato fijo y registros de propósito general \cite{riscv}. El proyecto de la asignatura exige nueve entidades, un módulo superior denominado \texttt{monociclo}, un programa de prueba propio y evidencias temporales de su ejecución \cite{enunciado}.
+
+El objetivo es diseñar, conectar, simular y explicar el procesador y verificar el comportamiento del subconjunto solicitado mediante pruebas reproducibles.
+
+El documento se organiza en siete secciones: introducción; alcance y requisitos; arquitectura y flujo de desarrollo; diseño y verificación de componentes; decisiones de integración; programas y resultados; y conclusiones. Finalmente se presentan las referencias.
+
+\section{Alcance y requisitos}
+El subconjunto requerido comprende instrucciones de tipo R (ADD, SUB, AND, OR, XOR, SLL, SRL, SRA, SLT y SLTU), tipo I (ADDI, ANDI, ORI, XORI, SLLI, SRLI, SRAI, SLTI y SLTIU), cargas LB/LH/LW/LBU/LHU, almacenamientos SB/SH/SW, bifurcaciones BEQ/BNE/BLT/BGE/BLTU/BGEU, LUI y JAL \cite{enunciado}. El programa propio incluye al menos ocho instrucciones distintas, una por familia, y resultados observables en un registro distinto de x0 y en memoria de datos.
+
+\begin{table}[t]
+\caption{Estado de las entidades del proyecto}
+\label{tab:estado}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Entidad & Función principal & Estado \\ \midrule
+PC & Registro del contador & Probado \\
+MuxPC & Selección de próximo PC & Probado \\
+IM & Lectura de instrucciones & Probado \\
+RU & Banco de registros & Probado \\
+IU & Extensión de inmediatos & Probado \\
+ALU & Operaciones RV32I & Probado \\
+BU & Decisión de salto & Probado \\
+DM & Memoria de datos & Probado \\
+CU & Decodificación/control & Probado \\
+\texttt{monociclo} & Integración de módulos & Validado \\ \bottomrule
+\end{tabular}\\[1mm]
+
+\end{table}
+
+\section{Arquitectura y flujo de desarrollo}
+La arquitectura RV32I trabaja con palabras de 32 bits. El contador de programa (PC) contiene la dirección de la instrucción actual; la memoria IM entrega sus bits, que se separan en campos de operación, registros e inmediato. La CU interpreta esos campos y gobierna los selectores y las habilitaciones de escritura. La Fig.~\ref{fig:arquitectura} presenta la ruta de datos y los selectores. Para la integración definitiva, BU compara los operandos de RU directamente y su decisión controla MuxPC; este selecciona PC+4 o el destino calculado por ALU.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Imagenes/Informe/datapath_v6.pdf}
+\caption{Ruta de datos del visor técnico, elaborada a partir de la integración VHDL. Las redes de control se identifican por nombre; la figura no representa una netlist de síntesis.}
+\label{fig:arquitectura}
+\end{figure*}
+
+Para entender el recorrido, considérese \texttt{add x3,x1,x2}: IM entrega la instrucción, CU selecciona la suma y habilita la escritura, RU lee x1 y x2, ALU suma ambos valores y el selector de retorno entrega el resultado a x3. En paralelo, MuxPC selecciona PC+4. En \texttt{lw}, ALU calcula una dirección a partir de un registro y un inmediato, DM lee el dato y el selector de retorno lo dirige a RU. En \texttt{sw}, DM recibe el dato de rs2 y no se escribe RU. En una bifurcación, BU decide si MuxPC debe elegir el destino calculado por ALU; JAL además guarda PC+4 como enlace. LUI selecciona el inmediato y fuerza a cero el operando A en la integración definitiva. El reloj coordina la actualización del estado, mientras la lógica combinacional calcula las señales durante el ciclo.
+
+Se empleó VHDL-2008, el compilador y simulador GHDL para análisis, elaboración y ejecución, y GTKWave para inspeccionar archivos VCD \cite{ghdl,gtkwave}. Cada módulo dispone de su archivo de diseño y su testbench. El script local ejecuta las nueve simulaciones y organiza registros y trazas; el resumen final fue \emph{9 correctos, 0 fallidos, 0 omitidos}.
+
+\section{Diseño y verificación de componentes}
+\subsection{Contador de programa (PC)}
+La entidad PC recibe \texttt{clk}, \texttt{reset} y \texttt{PC\_in} de 32 bits, y entrega \texttt{PC\_out}. Su registro interno se actualiza en flanco ascendente; el reinicio es síncrono y fuerza cero. La Fig.~\ref{fig:pc} muestra el reloj, la entrada, la salida y el estado de reinicio. La secuencia integrada se comprueba posteriormente con los tres programas.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/PC.png}\caption{PC: estímulos de reloj y reinicio y actualización del registro.}\label{fig:pc}\end{figure}
+
+\subsection{Multiplexor de dirección (MuxPC)}
+La entidad recibe \texttt{PC\_4}, \texttt{AluJump} y \texttt{NextPCSrc}. Cuando la selección vale uno, la salida \texttt{NextPC} toma \texttt{AluJump}; en caso contrario calcula \texttt{PC\_4 + 4}. La interfaz y la suma deben considerarse conjuntamente al cablear el nivel superior, para evitar un incremento doble si otra unidad ya entrega PC+4. La Fig.~\ref{fig:mux} expone ambos comportamientos.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/MuxPC.png}\caption{MuxPC: elección de destino y avance secuencial.}\label{fig:mux}\end{figure}
+
+\subsection{Memoria de instrucciones (IM)}
+La IM se implementa como ROM de 1024 bytes (256 palabras de 32 bits) inicializados mediante \texttt{textio} desde \texttt{instructions.txt}. Recibe una dirección de 32 bits y produce una palabra de instrucción de 32 bits. La lectura concatena \texttt{rom(a+3)}, \texttt{rom(a+2)}, \texttt{rom(a+1)} y \texttt{rom(a)}, en orden little-endian, verificado mediante las palabras recuperadas en los tres programas. La Fig.~\ref{fig:im} presenta lecturas en varias direcciones.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/IM.png}\caption{IM: relación entre direcciones y palabras de instrucción.}\label{fig:im}\end{figure}
+
+\subsection{Unidad de registros (RU)}
+El banco contiene 32 registros de 32 bits, inicializados a cero. La escritura ocurre en el flanco ascendente si \texttt{RUWr='1'} y el destino no es x0. Dos puertos de lectura combinacional suministran \texttt{ruRs1} y \texttt{ruRs2}; las lecturas de x0 devuelven cero. La Fig.~\ref{fig:ru} muestra cambios de direcciones, datos y habilitación de escritura.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/RU.png}\caption{RU: señales de lectura y escritura del banco de registros.}\label{fig:ru}\end{figure}
+
+\subsection{Unidad de inmediatos (IU)}
+La IU recibe los bits \texttt{instruction[31:7]} mediante \texttt{imm[24:0]} y un selector \texttt{src[2:0]}; entrega un inmediato extendido de 32 bits. Su implementación contempla los formatos I, S, B, U y J, con extensión de signo donde corresponde. En el banco de pruebas se ensayaron diez casos, incluyendo desplazamientos y un selector no definido. La Fig.~\ref{fig:iu} permite observar los valores de \texttt{ext} ante distintos estímulos.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/IU.png}\caption{IU: extensión de inmediatos para distintos formatos.}\label{fig:iu}\end{figure}
+
+\subsection{Unidad aritmético-lógica (ALU)}
+La ALU recibe operandos \texttt{A}, \texttt{B} y un código \texttt{ALUop[3:0]}. Implementa suma, resta, AND, OR, XOR, desplazamientos lógicos y aritméticos, comparación con signo y sin signo. La cantidad de desplazamiento se obtiene de los cinco bits menos significativos de B. La Fig.~\ref{fig:alu} incluye operandos, operación, resultado y la señal interna \texttt{shamt}.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/ALU.png}\caption{ALU: operaciones aritméticas, lógicas, desplazamientos y comparaciones.}\label{fig:alu}\end{figure}
+
+\subsection{Unidad de bifurcación (BU)}
+La BU evalúa las comparaciones de igualdad y desigualdad, así como las relaciones con y sin signo necesarias para BEQ, BNE, BLT, BGE, BLTU y BGEU. El selector \texttt{BrOp[4:0]} también incluye una opción de salto incondicional. Su salida \texttt{NextPCSrc} determina si se solicita el destino de salto. La Fig.~\ref{fig:bu} muestra estímulos y decisiones.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/BU.png}\caption{BU: decisiones de bifurcación según operandos y código de operación.}\label{fig:bu}\end{figure}
+
+\subsection{Memoria de datos (DM)}
+La DM contiene 256 bytes y utiliza los ocho bits inferiores de la dirección. Admite SB, SH y SW, y lecturas LB, LH, LW, LBU y LHU con extensión de signo o de cero según corresponda. El almacenamiento multibyte es little-endian. El registro de simulación confirma la finalización correcta a los 190 ns.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/DM.png}\caption{DM: accesos de lectura y escritura.}\label{fig:dm}\end{figure}
+\subsection{Unidad de control (CU)}
+La CU decodifica Opcode, Function3 y Function7 y genera nueve señales de control (21 bits en conjunto). El testbench utiliza asociación nominal de puertos y verifica todas las salidas en cada caso. Se amplió de 23 a 36 pruebas: diez R, nueve I, cinco cargas, tres almacenamientos, seis bifurcaciones, JAL, LUI y un opcode desconocido. Todas finalizaron correctamente a los 360 ns.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/CU.png}\caption{CU: cronograma actualizado de 36 casos. Los intervalos R, I, Load, Store y Branch abarcan 0--100, 100--190, 190--240, 240--270 y 270--330 ns; JAL, LUI y opcode desconocido ocupan los últimos tres intervalos de 10 ns.}\label{fig:cu}\end{figure}
+\subsection{Paquete auxiliar y validación}
+Se incorporó el archivo oficial \texttt{tb\_helpers\_pkg.vhd}, compilado antes de cada diseño y testbench. Sus procedimientos \texttt{assert\_eq} y \texttt{print\_hex} comparan señales de 32 bits y muestran valores hexadecimales. Se adaptaron PC, MuxPC, IM, RU, IU, ALU y DM; BU y CU conservan aserciones adecuadas a sus anchos. La ALU superó sus 16 casos. En una prueba temporal independiente, el valor correcto 0x0000001E fue aceptado; al esperar intencionalmente 0x0000001F, GHDL detectó la discrepancia y terminó con código 1 mediante \texttt{--assert-level=error}. Las nueve simulaciones normales terminaron correctamente. Esta prueba negativa se documenta a partir de la salida de terminal comunicada por los autores.
+
+\section{Decisiones de integración}
+La entidad superior expone únicamente \texttt{clk}, \texttt{reset}, \texttt{dbg\_pc} y \texttt{dbg\_instr}, conforme a la guía docente \cite{integracion,traza}. Instancia los nueve módulos. MuxPC recibe el PC actual y suma cuatro internamente; el selector de retorno utiliza ALU, DM o PC+4. Para LUI se fuerza a cero el operando A. Para las cargas se extiende directamente el inmediato de 12 bits con signo, evitando la ambigüedad de la IU al no recibir el opcode. Esta adaptación no demuestra que todos los inmediatos aritméticos posibles estén cubiertos.
+
+La escritura de DM se habilita mediante un pulso derivado del flanco ascendente, con dirección, dato y control capturados para mantenerlos estables durante la fase alta. La RU protege las direcciones indefinidas mediante \texttt{is\_x}; así se eliminaron dos advertencias iniciales de conversión a entero. Se inhibe la escritura de RU y DM durante reset. La ROM se carga desde archivos separados para cada programa, sin modificar el diseño de IM.
+
+\begin{table}[H]\centering\caption{Control por familia: selectores y habilitaciones}\label{tab:ctrl1}\scriptsize
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Familia (opcode hex) & Imm & A & B & RU & WB & DM \\ \midrule
+R (33)&000&0&0&1&00&0\\
+I (13)&000&0&1&1&00&0\\
+Load (03)&000&0&1&1&01&0\\
+Store (23)&001&0&1&0&00&1\\
+Branch (63)&101&1&1&0&00&0\\
+JAL (6F)&110&1&1&1&10&0\\
+LUI (37)&010&0&1&1&00&0\\
+Otro&000&0&0&0&00&0\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\caption{Control por familia: operación y memoria}\label{tab:ctrl2}\scriptsize
+\begin{tabular}{@{}llll@{}}\toprule
+Familia & ALUOp & BrOp & DMCtrl\\\midrule
+R & $f_7[5]\Vert f_3$ & 00000 & 000\\
+I & $k\Vert f_3$ & 00000 & 000\\
+Load & 0000 & 00000 & $f_3$\\
+Store & 0000 & 00000 & $f_3$\\
+Branch & 0000 & $01\Vert f_3$ & 000\\
+JAL & 0000 & 11111 & 000\\
+LUI & 0000 & 00000 & 000\\
+Otro & 0000 & 00000 & 000\\\bottomrule
+\end{tabular}
+\end{table}
+Las tablas \ref{tab:ctrl1} y \ref{tab:ctrl2} reproducen las nueve salidas de CU: ImmSrc, ALUASrc, ALUBSrc, RUWr, RUDataWrSrc, DMWr, ALUOp, BrOp y DMCtrl. $f_3$ y $f_7$ son Function3 y Function7; $\Vert$ denota concatenación. En tipo I, $k=f_7[5]$ para funct3 001 o 101 y cero en los demás casos. WB selecciona ALU (00), DM (01) o PC+4 (10); 11 retorna cero. En LUI el nivel superior fuerza A a cero independientemente del selector.
+
+\section{Programas y resultados de simulación}
+\subsection{Programa propio}
+El programa de la Tabla~\ref{tab:programa} contiene 14 palabras y ejercita siete familias. Las instrucciones de PC 18 y 24 (hexadecimal) se omiten intencionalmente por los saltos; la última instrucción mantiene el PC en 34.
+\begin{table}[H]\caption{Programa propio: direcciones y palabras hexadecimales}\label{tab:programa}\centering\scriptsize
+\begin{tabular}{@{}lll@{}}\toprule PC (hex) & Instrucción & Palabra hex. \\ \midrule
+00 & \texttt{addi x1,x0,5} & 00500093 \\
+04 & \texttt{addi x2,x0,7} & 00700113 \\
+08 & \texttt{add x3,x1,x2} & 002081B3 \\
+0C & \texttt{sw x3,0(x0)} & 00302023 \\
+10 & \texttt{lw x4,0(x0)} & 00002203 \\
+14 & \texttt{beq x3,x4,iguales} & 00418463 \\
+18 & \texttt{addi x5,x0,99} & 06300293 \\
+1C & \texttt{lui x6,0x12345} & 12345337 \\
+20 & \texttt{jal x7,fin} & 008003EF \\
+24 & \texttt{addi x5,x0,88} & 05800293 \\
+28 & \texttt{add x8,x7,x5} & 00538433 \\
+2C & \texttt{bne x3,x4,iguales} & FE4198E3 \\
+30 & \texttt{addi x9,x8,-1} & FFF40493 \\
+34 & \texttt{jal x0,alto} & 0000006F \\
+\bottomrule\end{tabular}\end{table}
+El programa produce x1=5, x2=7 y x3=12; SW guarda 12 en la dirección cero y LW lo recupera en x4. BEQ compara x3 y x4 y salta a 1C. LUI produce 0x12345000; JAL guarda 0x24 en x7 y salta a 28. ADD obtiene 36 en x8, BNE no toma el salto y ADDI con inmediato negativo obtiene 35 en x9. El bucle final completa los 14 ciclos.
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/monociclo_general.png}\caption{Programa propio: vista general de la integración definitiva.}\label{fig:mono}\end{figure}
+\subsection{Programa basado en la guía docente}
+Se conserva la secuencia de referencia y se añaden instrucciones omitidas y un JAL final para completar la observación. La tabla muestra las palabras efectivamente cargadas; el destino de JAL se codifica con opcode 6F.
+\begin{table}[H]\caption{Programa oficial adaptado}\centering\scriptsize
+\begin{tabular}{@{}lll@{}}\toprule PC & Instrucción & Hex\\\midrule
+00 & addi x1,x0,10 & 00A00093\\
+04 & addi x2,x0,20 & 01400113\\
+08 & add x3,x1,x2 & 002081B3\\
+0C & sw x3,0(x0) & 00302023\\
+10 & lw x4,0(x0) & 00002203\\
+14 & beq x3,x4,+8 & 00418463\\
+18 & addi x5,x0,99 & 06300293\\
+1C & jal x6,+8 & 0080036F\\
+20 & addi x5,x0,88 & 05800293\\
+24 & lui x8,0x12345 & 12345437\\
+28 & jal x0,0 & 0000006F\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/monociclo_oficial_detallado.png}\caption{Programa oficial adaptado: señales de los nueve componentes.}\label{fig:monodet}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\columnwidth]{Imagenes/Informe/monociclo_oficial_anotado.png}\caption{Traza oficial anotada: identificación de instrucciones y opcodes.}\label{fig:anotada}\end{figure}
+\begin{table}[H]\caption{Lectura de la traza oficial anotada}\centering\scriptsize
+\begin{tabular}{@{}rlll@{}}\toprule ns & PC & Opcode & Evidencia\\\midrule
+60 & 00 & 13 & ADDI: x1=10\\
+160 & 08 & 33 & ADD: x3=30\\
+210 & 0C & 23 & SW: dato 30\\
+260 & 10 & 03 & LW: x4=30\\
+310 & 14 & 63 & BEQ: salto a 1C\\
+360 & 1C & 6F & JAL: enlace 20\\
+410 & 24 & 37 & LUI: 12345000\\\bottomrule
+\end{tabular}\end{table}
+En SW la ALU calcula la dirección cero y RU entrega 30 por rs2; DMWr solicita la escritura y el pulso la ejecuta. En el ciclo siguiente LW lee 30 y WB selecciona DM. BEQ compara los dos registros iguales y activa la selección del destino 1C, omitiendo 18. JAL escribe PC+4 (20 hexadecimal) en x6 y dirige el PC a 24. La recuperación del dato y el cambio de PC constituyen evidencia funcional de la coordinación entre módulos.
+\subsection{Validación reproducible}
+Desde la raíz del repositorio se ejecutaron los siguientes comandos:
+\begin{verbatim}
+./simular_componentes.sh
+./simular_monociclo.sh
+python3 verificar_datapath.py propio
+./simular_monociclo_oficial.sh
+python3 verificar_datapath.py oficial
+./simular_monociclo_completo.sh
+python3 verificar_instrucciones.py
+\end{verbatim}
+Los scripts compilan con VHDL-2008 y generan registros y VCD. Cada testbench integrado usa un periodo de 50 ns y reset inicial de 50 ns. Los programas propio y oficial tienen 14 observaciones entre 60 y 710 ns y terminan a 750 ns; la validación completa tiene 55 observaciones entre 60 y 2760 ns y termina a 2800 ns. Cada ciclo comprueba PC e instrucción; el verificador Python examina el VCD y comprueba además write-back cuando corresponde, habilitaciones, decisión de salto y datos de memoria. No se comprueba WB en instrucciones sin resultado útil para un registro distinto de x0.
+\begin{table}[H]\caption{Resumen de pruebas finales}\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule Prueba & Correctas & Fallos\\\midrule
+Componentes & 9/9 & 0\\
+Casos CU & 36/36 & 0\\
+Ciclos propios & 14/14 & 0\\
+Ciclos oficiales & 14/14 & 0\\
+Validación completa & 55/55 & 0\\
+Aserciones PC/IR & 166/166 & 0\\
+Verificación de trazas & 83/83 ciclos & 0\\\bottomrule
+\end{tabular}\end{table}
+Los registros finales no muestran advertencias de inicialización. Las evidencias se conservan en el repositorio, incluidos los 12 VCD y 12 registros de simulación. Los tres verificadores Python se ejecutaron nuevamente sobre los VCD archivados durante la revisión del informe; no se repitió la simulación GHDL en esta revisión. No se presentan resultados de síntesis ni de implementación física.
+\subsection{Validación del subconjunto completo}
+El tercer programa emplea 55 ciclos y valores esperados independientes almacenados en \texttt{esperados.json}. El testbench compara PC e IR en cada muestra; el verificador de instrucciones comprueba también WB cuando está definido, habilitaciones, decisión de salto y, en Store, dirección, dato y control. La cobertura se cuenta por mnemónico distinto, no por número de ciclos.
+\begin{table}[H]\centering\caption{Cobertura por familia en la prueba completa}\small
+\begin{tabular}{@{}lrr@{}}\toprule Familia & Exigidas & Observadas\\\midrule
+R & 10 & 10\\ I aritmética & 9 & 9\\ Load & 5 & 5\\ Store & 3 & 3\\ Branch & 6 & 6\\ LUI & 1 & 1\\ JAL & 1 & 1\\\midrule Total & 35 & 35\\\bottomrule\end{tabular}\end{table}
+Los 83 ciclos corresponden a tres ejecuciones separadas, no a un programa continuo. La cobertura no garantiza todos los operandos, direcciones, excepciones ni todas las instrucciones de la ISA RV32I. Tampoco establece una frecuencia máxima de operación física.
+\subsection{Laboratorio web y trazabilidad}
+El archivo \texttt{index.html} reúne dos vistas: laboratorio interactivo y arquitectura técnica. El primero reproduce las trazas archivadas, permite seleccionar programa y ciclo, consultar registros, memoria, control, cronogramas, código VHDL y evidencias. El segundo muestra la ruta de datos, permite explorar conexiones y consultar la implementación de cada elemento. Ambas vistas comparten el programa y el ciclo seleccionado; el inspector enlaza los módulos y la lógica auxiliar con su código fuente. El resaltado representa rutas funcionales inferidas, no actividad eléctrica medida. El laboratorio no ejecuta instrucciones nuevas ni reemplaza GHDL.
+\begin{table}[H]\centering\caption{Lógica auxiliar en el módulo superior}\scriptsize
+\begin{tabular}{@{}lp{.60\columnwidth}@{}}\toprule Elemento & Implementación en \texttt{monociclo.vhd}\\\midrule
+Extensión Load & Líneas 33--34: inmediato con signo\\
+Selector A & Línea 35: cero, PC o rs1\\
+Selector B & Línea 36: inmediato o rs2\\
+Captura Store & Líneas 39--51: captura y pulso\\
+MUX DM & Líneas 53--54: dirección y control\\
+PC+4 & Línea 64: suma para enlace\\
+Write Back & Línea 65: ALU, DM o PC+4\\\bottomrule\end{tabular}\end{table}
+Los elementos auxiliares no son entidades adicionales: se implementan mediante asignaciones concurrentes o procesos en el nivel superior. El visor facilita comprobar esta correspondencia durante la sustentación.
+\section{Conclusiones y dificultades}
+La integración de los nueve componentes permitió ejecutar correctamente los tres programas y comprobar la actualización del PC, la decodificación, los resultados aritméticos, los accesos a memoria y los saltos. Las pruebas individuales y las 166 comprobaciones de integración, complementadas por el análisis del datapath, proporcionan evidencia reproducible del funcionamiento ensayado. No equivalen a una certificación exhaustiva de RV32I.
+
+Las principales dificultades fueron la interpretación del inmediato de desplazamiento, el orden de bytes de la ROM, la estabilización de la escritura en DM, las direcciones indefinidas al iniciar RU y la identificación de vectores en el VCD. La automatización de pruebas permitió localizar los problemas y repetir las verificaciones tras cada cambio. La experiencia muestra que probar módulos aislados es necesario, pero no suficiente: la integración exige verificar las interfaces y los efectos de cada instrucción sobre el estado.
+
+\subsection{Distribución de responsabilidades}
+Para la revisión, presentación y entrega final se establece la siguiente distribución de responsabilidades, organizada en dos áreas complementarias.
+
+\noindent\textbf{Juan Sebastián Amador Martínez}
+\begin{itemize}
+\item Diseño e implementación de los componentes del procesador en VHDL.
+\item Integración de la arquitectura monociclo.
+\item Desarrollo del laboratorio web interactivo.
+\item Representación gráfica de la arquitectura y sus conexiones.
+\end{itemize}
+
+\noindent\textbf{Camilo Giraldo Montoya}
+\begin{itemize}
+\item Verificación funcional de los componentes y del procesador integrado.
+\item Análisis de cronogramas y resultados de simulación.
+\item Revisión de la cobertura de instrucciones y evidencias experimentales.
+\item Documentación técnica y preparación de la sustentación.
+\end{itemize}
+
+Esta distribución establece las responsabilidades asignadas para la etapa final del proyecto.
+
+\subsection{Declaración de uso de inteligencia artificial}\noindent Se utilizó inteligencia artificial generativa (ChatGPT de OpenAI) como herramienta de apoyo para explicar conceptos, revisar y depurar fragmentos de VHDL, adaptar testbenches al paquete auxiliar, ampliar las pruebas de CU, organizar pruebas, redactar y dar formato al borrador de este informe y desarrollar el visor técnico de la Fig.~\ref{fig:arquitectura} y el laboratorio web. Los resultados presentados se comprobaron mediante pruebas de los componentes, simulaciones de integración y verificadores de trazas. Estas evidencias permitieron contrastar el código, las visualizaciones y la documentación con el comportamiento observado del procesador. El uso de IA se declara conforme a las reglas de honestidad académica del enunciado.
+
+\begin{thebibliography}{9}
+\bibitem{enunciado} M. Ascencio Mendoza, \emph{Proyecto Final --- Construcción de un Procesador RISC-V Monociclo en VHDL}, Universidad Tecnológica de Pereira, documento de la asignatura Arquitectura de Computadores, 2026.
+\bibitem{integracion} M. Ascencio Mendoza, \emph{Monociclo Integrador}, material de la asignatura, UTP, 2026.
+\bibitem{traza} M. Ascencio Mendoza, \emph{Monociclo Integrado VHDL TB}, guía de simulación, UTP, 2026.
+\bibitem{riscv} RISC-V International, \emph{RISC-V Unprivileged ISA Specification}. [En línea]. Disponible: \url{https://riscv.org/technical/specifications/}
+\bibitem{ghdl} GHDL, \emph{GHDL Documentation}. [En línea]. Disponible: \url{https://ghdl.github.io/ghdl/}
+\bibitem{gtkwave} GTKWave, \emph{GTKWave User Guide}. [En línea]. Disponible: \url{https://gtkwave.sourceforge.net/gtkwave.pdf}
+\end{thebibliography}
+
+\par\vspace{1.2em}
+\noindent\makebox[\columnwidth][c]{\includegraphics[width=0.36\columnwidth]{Imagenes/Institucional/Logo-UTP.png}}\par
+
+\end{document}
