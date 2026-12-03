@@ -185,5 +185,3 @@ Las configuraciones GTKWave pueden contener rutas locales originales; se proporc
 - Camilo Giraldo Montoya
 
 **Docente:** Martha Ascencio Mendoza.
-
-**Nota académica:** se utilizó inteligencia artificial como apoyo en la revisión de código, automatización, visualización y documentación. Los resultados se contrastaron con las evidencias de simulación y los verificadores del proyecto.
