@@ -6,7 +6,8 @@ Universidad Tecnológica de Pereira · Ingeniería de Sistemas y Computación ·
 
 | Recurso | Acceso |
 |---|---|
-| Laboratorio interactivo y arquitectura técnica | [index.html](docs/index.html) |
+| Laboratorio interactivo y arquitectura técnica | [🚀 Abrir laboratorio](https://sebasamadorest.github.io/Monociclo/) |
+| Código fuente del laboratorio | [index.html](docs/index.html) |
 | Informe técnico final | [Informe RV32I (PDF)](informe/Informe_RV32I.pdf) |
 | Código fuente del informe | [LaTeX](informe/LaTeX/) |
 | Implementación del procesador | [monociclo.vhd](integracion/monociclo.vhd) |
@@ -50,22 +51,39 @@ La lógica auxiliar se encuentra en `integracion/monociclo.vhd`; no requiere ent
 
 ## Laboratorio web
 
-El archivo `docs/index.html` es autónomo y contiene dos vistas sincronizadas: laboratorio interactivo y arquitectura técnica. Permite seleccionar los tres programas, recorrer ciclos, inspeccionar señales y conexiones, consultar registros y memoria, explorar cronogramas VCD, revisar la matriz de control y consultar el código VHDL, incluyendo la lógica auxiliar. Incluye temas claro y oscuro y modo de sustentación.
+El proyecto dispone de un laboratorio web autónomo con dos vistas sincronizadas: laboratorio interactivo y arquitectura técnica.
 
-Para abrirlo localmente en Ubuntu:
+Sus principales funcionalidades son:
+
+- Exploración interactiva de la arquitectura y sus conexiones.
+- Selección de los tres programas de validación.
+- Reproducción y análisis de los ciclos de ejecución.
+- Inspección de componentes, señales, registros y memoria.
+- Visualización de cronogramas reales obtenidos de archivos VCD.
+- Consulta de la matriz de control y cobertura de instrucciones.
+- Exploración del código VHDL y de la lógica auxiliar.
+- Temas claro y oscuro.
+- Modo de sustentación.
+
+### 🌐 Acceso en línea
+
+El laboratorio está disponible mediante GitHub Pages y puede utilizarse directamente desde el navegador, sin necesidad de instalar software adicional.
+
+**[🚀 Acceder al laboratorio interactivo RV32I](https://sebasamadorest.github.io/Monociclo/)**
+
+### Ejecución local
+
+El archivo `docs/index.html` es autónomo y puede utilizarse sin conexión a Internet.
+
+Para abrirlo en Ubuntu:
 
 ```bash
 xdg-open docs/index.html
 ```
-### 🌐 Acceso al laboratorio interactivo
 
-El laboratorio web está disponible públicamente mediante GitHub Pages, permitiendo explorar la arquitectura del procesador, visualizar los cronogramas, inspeccionar las señales y consultar el código VHDL directamente desde el navegador, sin necesidad de instalar software adicional.
+El laboratorio utiliza las trazas reales obtenidas durante las simulaciones en GHDL. Los estados reconstruidos y las rutas funcionales resaltadas facilitan la comprensión del funcionamiento del procesador, sin representar mediciones eléctricas.
 
-**[🚀 Acceder al laboratorio interactivo RV32I](https://sebasamadorest.github.io/Monociclo/)**
-
-El laboratorio utiliza las trazas reales obtenidas durante las simulaciones en GHDL, proporcionando una representación interactiva y didáctica del funcionamiento del procesador monociclo. Los estados reconstruidos y las rutas funcionales resaltadas facilitan la comprensión de la arquitectura y la ejecución de las instrucciones.
-
-Esta herramienta complementa las simulaciones originales y la documentación técnica del proyecto; no sustituye el simulador GHDL ni ejecuta programas nuevos.
+Esta herramienta complementa las simulaciones originales y la documentación técnica del proyecto; no sustituye GHDL ni ejecuta programas nuevos.
 
 ## Resultados de validación
 
@@ -167,3 +185,5 @@ Las configuraciones GTKWave pueden contener rutas locales originales; se proporc
 - Camilo Giraldo Montoya
 
 **Docente:** Martha Ascencio Mendoza.
+
+**Nota académica:** se utilizó inteligencia artificial como apoyo en la revisión de código, automatización, visualización y documentación. Los resultados se contrastaron con las evidencias de simulación y los verificadores del proyecto.
