@@ -22,17 +22,17 @@ El PC direcciona la memoria de instrucciones; la CU decodifica la instrucción y
 
 [Consultar el diagrama técnico vectorial](informe/LaTeX/Imagenes/Informe/datapath_v6.pdf) o explorar sus conexiones en el laboratorio web.
 
-| Entidad | Función |
-|---|---|
-| [PC](componentes/PC/) | Contador de programa |
-| [MuxPC](componentes/MuxPC/) | Selección del siguiente PC |
-| [IM](componentes/IM/) | ROM de instrucciones de 1024 bytes |
-| [RU](componentes/RU/) | Banco de 32 registros de 32 bits; x0 permanece en cero |
-| [IU](componentes/IU/) | Generación de inmediatos |
-| [ALU](componentes/ALU/) | Operaciones aritméticas y lógicas |
-| [BU](componentes/BU/) | Comparaciones y decisión de salto |
-| [DM](componentes/DM/) | Memoria de datos de 256 bytes |
-| [CU](componentes/CU/) | Decodificación y señales de control |
+| Entidad | Nombre completo | Función |
+|---|---|---|
+| [PC](componentes/PC/) | Contador de programa | Almacena la dirección de la instrucción actual |
+| [MuxPC](componentes/MuxPC/) | Multiplexor del contador de programa | Selecciona la dirección de la siguiente instrucción |
+| [IM](componentes/IM/) | Memoria de instrucciones | ROM de instrucciones de 1024 bytes |
+| [RU](componentes/RU/) | Unidad de registros | Banco de 32 registros de 32 bits; x0 permanece en cero |
+| [IU](componentes/IU/) | Unidad de inmediatos | Extrae y extiende los valores inmediatos |
+| [ALU](componentes/ALU/) | Unidad aritmético-lógica | Realiza operaciones aritméticas y lógicas |
+| [BU](componentes/BU/) | Unidad de saltos | Realiza comparaciones y determina si se debe efectuar un salto |
+| [DM](componentes/DM/) | Memoria de datos | Almacena y recupera datos; capacidad de 256 bytes |
+| [CU](componentes/CU/) | Unidad de control | Decodifica instrucciones y genera las señales de control |
 
 La lógica auxiliar se encuentra en `integracion/monociclo.vhd`; no requiere entidades independientes. Las etapas de búsqueda, decodificación, ejecución, memoria y escritura describen el flujo dentro de un mismo ciclo, no un pipeline.
 
