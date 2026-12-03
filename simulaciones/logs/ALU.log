@@ -1,0 +1,18 @@
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/tb_helpers_pkg.vhd:34:9:@10ns:(report note): Resultado ADD = 0x0000001E
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:32:9:@10ns:(report note): OK: ADD
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:40:9:@20ns:(report note): OK: SUB
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:48:9:@30ns:(report note): OK: AND
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:56:9:@40ns:(report note): OK: OR
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:64:9:@50ns:(report note): OK: XOR
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:72:9:@60ns:(report note): OK: SLL
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:80:9:@70ns:(report note): OK: SRL
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:88:9:@80ns:(report note): OK: SRA
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:96:9:@90ns:(report note): OK: SLT
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:104:9:@100ns:(report note): OK: SLTU
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:112:9:@110ns:(report note): OK: SLT falso
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:120:9:@120ns:(report note): OK: SLTU falso
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:128:9:@130ns:(report note): OK: SLT vs SLTU
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:136:9:@140ns:(report note): OK: SLTU vs SLT
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:144:9:@150ns:(report note): OK: SLL shamt bajo
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:152:9:@160ns:(report note): OK: ALUop default
+/home/lover/Escritorio/Procesador_Monociclo_RISCV/componentes/ALU/ALU_tb.vhd:154:9:@160ns:(report note): ALU: TODAS LAS 16 PRUEBAS TERMINARON

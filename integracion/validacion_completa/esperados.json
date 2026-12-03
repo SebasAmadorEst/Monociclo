@@ -1,0 +1,509 @@
+[
+  {
+    "name": "ADDI",
+    "pc": 0,
+    "ir": 4286578835,
+    "wb": 4294967288,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ADDI",
+    "pc": 4,
+    "ir": 3146003,
+    "wb": 3,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ADDI",
+    "pc": 8,
+    "ir": 1048979,
+    "wb": 1,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ADD",
+    "pc": 12,
+    "ir": 2130611,
+    "wb": 4294967291,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SUB",
+    "pc": 16,
+    "ir": 1075872435,
+    "wb": 4294967285,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "AND",
+    "pc": 20,
+    "ir": 2159283,
+    "wb": 0,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "OR",
+    "pc": 24,
+    "ir": 2155187,
+    "wb": 4294967291,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "XOR",
+    "pc": 28,
+    "ir": 2146995,
+    "wb": 4294967291,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SLL",
+    "pc": 32,
+    "ir": 3216051,
+    "wb": 6,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SRL",
+    "pc": 36,
+    "ir": 3199667,
+    "wb": 2147483644,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SRA",
+    "pc": 40,
+    "ir": 1076941491,
+    "wb": 4294967292,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SLT",
+    "pc": 44,
+    "ir": 2138803,
+    "wb": 1,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SLTU",
+    "pc": 48,
+    "ir": 2142899,
+    "wb": 0,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ANDI",
+    "pc": 52,
+    "ir": 7402131,
+    "wb": 0,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ORI",
+    "pc": 56,
+    "ir": 3203731,
+    "wb": 4294967291,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "XORI",
+    "pc": 60,
+    "ir": 4293968531,
+    "wb": 7,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SLLI",
+    "pc": 64,
+    "ir": 2134675,
+    "wb": 4294967264,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SRLI",
+    "pc": 68,
+    "ir": 2151059,
+    "wb": 1073741822,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SRAI",
+    "pc": 72,
+    "ir": 1075892883,
+    "wb": 4294967294,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SLTI",
+    "pc": 76,
+    "ir": 41619,
+    "wb": 1,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SLTIU",
+    "pc": 80,
+    "ir": 3191443,
+    "wb": 0,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "LUI",
+    "pc": 84,
+    "ir": 2309739319,
+    "wb": 2309738496,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ADDI",
+    "pc": 88,
+    "ir": 4008903443,
+    "wb": 2309738223,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SW",
+    "pc": 92,
+    "ir": 6299683,
+    "wb": null,
+    "store": [
+      0,
+      2309738223,
+      2
+    ],
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "LW",
+    "pc": 96,
+    "ir": 8835,
+    "wb": 2309738223,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SB",
+    "pc": 100,
+    "ir": 1048739,
+    "wb": null,
+    "store": [
+      1,
+      4294967288,
+      0
+    ],
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "LB",
+    "pc": 104,
+    "ir": 1049219,
+    "wb": 4294967288,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "LBU",
+    "pc": 108,
+    "ir": 1065603,
+    "wb": 248,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "SH",
+    "pc": 112,
+    "ir": 6295843,
+    "wb": null,
+    "store": [
+      2,
+      2309738223,
+      1
+    ],
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "LH",
+    "pc": 116,
+    "ir": 2101891,
+    "wb": 4294954735,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "LHU",
+    "pc": 120,
+    "ir": 2118275,
+    "wb": 52975,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "LW",
+    "pc": 124,
+    "ir": 8835,
+    "wb": 3471833327,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "BEQ",
+    "pc": 128,
+    "ir": 1082467,
+    "wb": null,
+    "store": null,
+    "taken": 1,
+    "ru": 0
+  },
+  {
+    "name": "BEQ",
+    "pc": 136,
+    "ir": 2131043,
+    "wb": null,
+    "store": null,
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "ADDI",
+    "pc": 140,
+    "ir": 103809939,
+    "wb": 99,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "BNE",
+    "pc": 144,
+    "ir": 2135139,
+    "wb": null,
+    "store": null,
+    "taken": 1,
+    "ru": 0
+  },
+  {
+    "name": "BNE",
+    "pc": 152,
+    "ir": 1086563,
+    "wb": null,
+    "store": null,
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "ADDI",
+    "pc": 156,
+    "ir": 103809939,
+    "wb": 99,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "BLT",
+    "pc": 160,
+    "ir": 2147427,
+    "wb": null,
+    "store": null,
+    "taken": 1,
+    "ru": 0
+  },
+  {
+    "name": "BLT",
+    "pc": 168,
+    "ir": 1131619,
+    "wb": null,
+    "store": null,
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "ADDI",
+    "pc": 172,
+    "ir": 103809939,
+    "wb": 99,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "BGE",
+    "pc": 176,
+    "ir": 1135715,
+    "wb": null,
+    "store": null,
+    "taken": 1,
+    "ru": 0
+  },
+  {
+    "name": "BGE",
+    "pc": 184,
+    "ir": 2151523,
+    "wb": null,
+    "store": null,
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "ADDI",
+    "pc": 188,
+    "ir": 103809939,
+    "wb": 99,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "BLTU",
+    "pc": 192,
+    "ir": 1139811,
+    "wb": null,
+    "store": null,
+    "taken": 1,
+    "ru": 0
+  },
+  {
+    "name": "BLTU",
+    "pc": 200,
+    "ir": 2155619,
+    "wb": null,
+    "store": null,
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "ADDI",
+    "pc": 204,
+    "ir": 103809939,
+    "wb": 99,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "BGEU",
+    "pc": 208,
+    "ir": 2159715,
+    "wb": null,
+    "store": null,
+    "taken": 1,
+    "ru": 0
+  },
+  {
+    "name": "BGEU",
+    "pc": 216,
+    "ir": 1143907,
+    "wb": null,
+    "store": null,
+    "taken": 0,
+    "ru": 0
+  },
+  {
+    "name": "ADDI",
+    "pc": 220,
+    "ir": 103809939,
+    "wb": 99,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "JAL",
+    "pc": 224,
+    "ir": 8389743,
+    "wb": 228,
+    "store": null,
+    "taken": 1,
+    "ru": 1
+  },
+  {
+    "name": "ADDI",
+    "pc": 232,
+    "ir": 262803,
+    "wb": 228,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ADDI",
+    "pc": 236,
+    "ir": 7340051,
+    "wb": 7,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "ADDI",
+    "pc": 240,
+    "ir": 659,
+    "wb": 0,
+    "store": null,
+    "taken": 0,
+    "ru": 1
+  },
+  {
+    "name": "JAL",
+    "pc": 244,
+    "ir": 111,
+    "wb": 248,
+    "store": null,
+    "taken": 1,
+    "ru": 1
+  }
+]

@@ -1,0 +1,36 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Sun Nov 29 05:55:01 2026
+[*]
+[dumpfile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/vcd/monociclo_completo_tb.vcd"
+[dumpfile_mtime] "Sun Nov 29 05:51:14 2026"
+[dumpfile_size] 79767
+[savefile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/configuraciones/completo_memoria.gtkw"
+[timestart] 0
+[size] 1920 1033
+[pos] -26 -23
+*-28.658346 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 284
+[signals_width] 300
+[sst_expanded] 1
+[sst_vpaned_height] 235
+@28
+monociclo_completo_tb.uut.clk
+@22
+monociclo_completo_tb.uut.pc_actual[31:0]
+monociclo_completo_tb.uut.instr[31:0]
+monociclo_completo_tb.uut.u_cu.function3[2:0]
+monociclo_completo_tb.uut.imm_ext[31:0]
+monociclo_completo_tb.uut.alu_result[31:0]
+@28
+monociclo_completo_tb.uut.dm_wr
+monociclo_completo_tb.uut.dm_pulse
+@22
+monociclo_completo_tb.uut.mem_addr[31:0]
+monociclo_completo_tb.uut.mem_ctrl[2:0]
+monociclo_completo_tb.uut.store_data[31:0]
+monociclo_completo_tb.uut.dm_data[31:0]
+monociclo_completo_tb.uut.wb_src[1:0]
+monociclo_completo_tb.uut.wb[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

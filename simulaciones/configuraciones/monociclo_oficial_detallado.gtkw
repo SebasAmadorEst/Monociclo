@@ -1,0 +1,73 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Sun Nov 29 04:57:56 2026
+[*]
+[dumpfile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/vcd/monociclo_oficial_tb.vcd"
+[dumpfile_mtime] "Sun Nov 29 04:50:22 2026"
+[dumpfile_size] 17804
+[savefile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/configuraciones/monociclo_oficial_detallado.gtkw"
+[timestart] 0
+[size] 1717 918
+[pos] -1 -1
+*-26.856884 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] monociclo_oficial_tb.
+[treeopen] monociclo_oficial_tb.uut.
+[sst_width] 284
+[signals_width] 214
+[sst_expanded] 1
+[sst_vpaned_height] 269
+@28
+monociclo_oficial_tb.uut.u_pc.clk
+monociclo_oficial_tb.uut.u_pc.reset
+@22
+monociclo_oficial_tb.uut.u_pc.pc_out[31:0]
+monociclo_oficial_tb.uut.u_pc.pc_in[31:0]
+monociclo_oficial_tb.uut.u_im.instruction[31:0]
+monociclo_oficial_tb.uut.u_cu.opcode[6:0]
+@28
+monociclo_oficial_tb.uut.u_cu.function3[2:0]
+@22
+monociclo_oficial_tb.uut.u_cu.function7[6:0]
+@28
+monociclo_oficial_tb.uut.u_cu.aluasrc
+monociclo_oficial_tb.uut.u_cu.alubsrc
+monociclo_oficial_tb.uut.u_cu.rudatawrsrc[1:0]
+monociclo_oficial_tb.uut.u_cu.ruwr
+monociclo_oficial_tb.uut.u_cu.dmwr
+@24
+monociclo_oficial_tb.uut.u_ru.rs1[4:0]
+monociclo_oficial_tb.uut.u_ru.rs2[4:0]
+monociclo_oficial_tb.uut.u_ru.rd[4:0]
+@22
+monociclo_oficial_tb.uut.u_ru.rurs1[31:0]
+monociclo_oficial_tb.uut.u_ru.rurs2[31:0]
+monociclo_oficial_tb.uut.u_ru.datawr[31:0]
+monociclo_oficial_tb.uut.u_iu.imm[24:0]
+@28
+monociclo_oficial_tb.uut.u_iu.src[2:0]
+@22
+monociclo_oficial_tb.uut.u_iu.ext[31:0]
+monociclo_oficial_tb.uut.u_alu.a[31:0]
+monociclo_oficial_tb.uut.u_alu.b[31:0]
+monociclo_oficial_tb.uut.u_alu.aluop[3:0]
+monociclo_oficial_tb.uut.u_alu.alus[31:0]
+@420
+monociclo_oficial_tb.uut.u_alu.shamt
+@22
+monociclo_oficial_tb.uut.u_bu.a[31:0]
+monociclo_oficial_tb.uut.u_bu.b[31:0]
+monociclo_oficial_tb.uut.u_bu.brop[4:0]
+@28
+monociclo_oficial_tb.uut.u_bu.nextpcsrc
+@22
+monociclo_oficial_tb.uut.block_dm.u_dm.address[31:0]
+monociclo_oficial_tb.uut.block_dm.u_dm.datard[31:0]
+monociclo_oficial_tb.uut.block_dm.u_dm.datawr[31:0]
+@28
+monociclo_oficial_tb.uut.block_dm.u_dm.dmctrl[2:0]
+monociclo_oficial_tb.uut.block_dm.u_dm.dmwr
+@22
+monociclo_oficial_tb.uut.u_muxpc.alujump[31:0]
+monociclo_oficial_tb.uut.u_muxpc.nextpc[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

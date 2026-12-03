@@ -1,0 +1,16 @@
+monociclo_oficial_tb.vhd:27:13:@60ns:(report note): Ciclo 1 | PC=0x00000000 | IR=0x00A00093
+monociclo_oficial_tb.vhd:27:13:@110ns:(report note): Ciclo 2 | PC=0x00000004 | IR=0x01400113
+monociclo_oficial_tb.vhd:27:13:@160ns:(report note): Ciclo 3 | PC=0x00000008 | IR=0x002081B3
+monociclo_oficial_tb.vhd:27:13:@210ns:(report note): Ciclo 4 | PC=0x0000000C | IR=0x00302023
+monociclo_oficial_tb.vhd:27:13:@260ns:(report note): Ciclo 5 | PC=0x00000010 | IR=0x00002203
+monociclo_oficial_tb.vhd:27:13:@310ns:(report note): Ciclo 6 | PC=0x00000014 | IR=0x00418463
+monociclo_oficial_tb.vhd:27:13:@360ns:(report note): Ciclo 7 | PC=0x0000001C | IR=0x0080036F
+monociclo_oficial_tb.vhd:27:13:@410ns:(report note): Ciclo 8 | PC=0x00000024 | IR=0x12345437
+monociclo_oficial_tb.vhd:27:13:@460ns:(report note): Ciclo 9 | PC=0x00000028 | IR=0x0000006F
+monociclo_oficial_tb.vhd:27:13:@510ns:(report note): Ciclo 10 | PC=0x00000028 | IR=0x0000006F
+monociclo_oficial_tb.vhd:27:13:@560ns:(report note): Ciclo 11 | PC=0x00000028 | IR=0x0000006F
+monociclo_oficial_tb.vhd:27:13:@610ns:(report note): Ciclo 12 | PC=0x00000028 | IR=0x0000006F
+monociclo_oficial_tb.vhd:27:13:@660ns:(report note): Ciclo 13 | PC=0x00000028 | IR=0x0000006F
+monociclo_oficial_tb.vhd:27:13:@710ns:(report note): Ciclo 14 | PC=0x00000028 | IR=0x0000006F
+monociclo_oficial_tb.vhd:30:9:@750ns:(report note): MONOCICLO: TODAS LAS PRUEBAS CORRECTAS
+simulation finished @750ns

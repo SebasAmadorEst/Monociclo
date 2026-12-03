@@ -1,0 +1,39 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Sun Nov 29 04:57:26 2026
+[*]
+[dumpfile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/vcd/monociclo_oficial_tb.vcd"
+[dumpfile_mtime] "Sun Nov 29 04:50:22 2026"
+[dumpfile_size] 17804
+[savefile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/configuraciones/monociclo_oficial.gtkw"
+[timestart] 0
+[size] 1717 918
+[pos] -1 -1
+*-26.856884 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] monociclo_oficial_tb.
+[treeopen] monociclo_oficial_tb.uut.
+[sst_width] 284
+[signals_width] 214
+[sst_expanded] 1
+[sst_vpaned_height] 269
+@28
+monociclo_oficial_tb.uut.clk
+monociclo_oficial_tb.uut.reset
+@22
+monociclo_oficial_tb.uut.pc_actual[31:0]
+monociclo_oficial_tb.uut.pc_next[31:0]
+monociclo_oficial_tb.uut.instr[31:0]
+monociclo_oficial_tb.uut.alu_result[31:0]
+monociclo_oficial_tb.uut.wb[31:0]
+@24
+monociclo_oficial_tb.uut.u_ru.rd[4:0]
+@28
+monociclo_oficial_tb.uut.ru_enable
+monociclo_oficial_tb.uut.dm_wr
+monociclo_oficial_tb.uut.dm_pulse
+monociclo_oficial_tb.uut.branch_taken
+@22
+monociclo_oficial_tb.uut.rs2_data[31:0]
+monociclo_oficial_tb.uut.dm_data[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

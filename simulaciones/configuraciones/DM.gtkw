@@ -1,0 +1,26 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Tue Nov 24 21:54:23 2026
+[*]
+[dumpfile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/vcd/DM_tb.vcd"
+[dumpfile_mtime] "Tue Nov 24 21:53:00 2026"
+[dumpfile_size] 3126
+[savefile] "/home/lover/Escritorio/Procesador_Monociclo_RISCV/simulaciones/configuraciones/DM.gtkw"
+[timestart] 0
+[size] 1000 600
+[pos] -1 -1
+*-26.026339 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] dm_tb.
+[sst_width] 284
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 158
+@22
+dm_tb.uut.address[31:0]
+dm_tb.uut.datard[31:0]
+dm_tb.uut.datawr[31:0]
+@28
+dm_tb.uut.dmctrl[2:0]
+dm_tb.uut.dmwr
+[pattern_trace] 1
+[pattern_trace] 0
