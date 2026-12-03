@@ -57,10 +57,15 @@ Para abrirlo localmente en Ubuntu:
 ```bash
 xdg-open docs/index.html
 ```
+### 🌐 Acceso al laboratorio interactivo
 
-Para publicarlo en GitHub Pages, seleccionar **Settings → Pages → Deploy from a branch**, elegir la rama principal y la carpeta `/docs`. Guardar y abrir la URL que GitHub genere. El enlace relativo al HTML de este README permite localizar el archivo fuente; la URL de Pages permite ejecutarlo en línea.
+El laboratorio web está disponible públicamente mediante GitHub Pages, permitiendo explorar la arquitectura del procesador, visualizar los cronogramas, inspeccionar las señales y consultar el código VHDL directamente desde el navegador, sin necesidad de instalar software adicional.
 
-El laboratorio reproduce trazas archivadas; no ejecuta programas nuevos ni sustituye GHDL. Los estados reconstruidos y las rutas funcionales resaltadas no equivalen a mediciones eléctricas.
+**[🚀 Acceder al laboratorio interactivo RV32I](https://sebasamadorest.github.io/Monociclo/)**
+
+El laboratorio utiliza las trazas reales obtenidas durante las simulaciones en GHDL, proporcionando una representación interactiva y didáctica del funcionamiento del procesador monociclo. Los estados reconstruidos y las rutas funcionales resaltadas facilitan la comprensión de la arquitectura y la ejecución de las instrucciones.
+
+Esta herramienta complementa las simulaciones originales y la documentación técnica del proyecto; no sustituye el simulador GHDL ni ejecuta programas nuevos.
 
 ## Resultados de validación
 
@@ -162,5 +167,3 @@ Las configuraciones GTKWave pueden contener rutas locales originales; se proporc
 - Camilo Giraldo Montoya
 
 **Docente:** Martha Ascencio Mendoza.
-
-**Nota académica:** se utilizó inteligencia artificial como apoyo en la revisión de código, automatización, visualización y documentación. Los resultados se contrastaron con las evidencias de simulación y los verificadores del proyecto.
